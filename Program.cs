@@ -1,4 +1,4 @@
-﻿//*******************************************************************************************************************
+//*******************************************************************************************************************
 //* Практическая_16                                                                                                 *
 //* Выполнила: Абдурахманова Х.Р., группа 2ИСП                                                                      *
 //* Задание: Политическая организация страны.                                                                       *
@@ -14,18 +14,18 @@ namespace Pr_16
         
         class Politic //класс 
         {
-            public string countryName { get; set; }//название страны
-          
-            public string magazineName { get; set; }//название газеты
+            public string countryName { get; set; } = "Лалаленд";//название страны
 
-            public ushort publicationDate { get; set; } //дата публикации материала
+            public string magazineName { get; set; } = "ПроПолитику";//название газеты
+
+            public ushort publicationDate { get; set; } = 1990;//дата публикации материала
             public string group { get; set; } = "Дарки"; //партия
 
-            public uint populationThen { get; set; }//количество последователей на момент публикации
+            public uint populationThen { get; set; } = 100; //количество последователей на момент публикации
 
-            public uint populationNow { get; set; }//количество последователей сейчас
+            public uint populationNow { get; set; } = 35; //количество последователей сейчас
 
-            public bool vote { get; set; } //проголосуете ли вы за эту партию
+            public bool vote { get; set; } = true; //проголосуете ли вы за эту партию
 
             public Politic(string countryName, string magazineName, ushort publicationDate, string group, uint populationThen, uint populationNow, bool vote)
             {
@@ -66,7 +66,14 @@ namespace Pr_16
             {
                 Console.WriteLine($"В {publicationDate} году в стране {countryName} в газете {magazineName} " +
                     $"была опубликована компрометирующая статья о партии {group}. Количество жителей страны, проголосовавших за эту партию в {publicationDate - 1} году " +
-                    $"составляло {populationThen} человек. В этом году количество проголосовавших составляет {populationNow} человек. Что меньше, чем в {publicationDate - 1} на {Difference()} человек и составляет {DifferenceInPercentages()} процентов " +
+                    $"составляло {populationThen} человек. В этом году количество проголосовавших составляет {populationNow} человек. ");
+                if (populationThen == 0 && populationNow == 0) 
+                    Console.WriteLine("Видимо, и без статьи партия была никому неинтересна((");
+                else (populationThen == 0 && populationNow != 0) Console.WriteLine("Кажись, статья им только помогла");
+                //Что меньше, чем в { publicationDate - 1}
+                на { Difference()}
+                человек и составляет { DifferenceInPercentages()}
+                процентов " +
                     $"от количества людей, проголосовавших в первый раз.");
             }
         }
@@ -117,7 +124,7 @@ namespace Pr_16
                     Console.Write("\tНазвание партии: ");
                     string groupName = StringInput(Console.ReadLine());
                     Console.Write("\tГод публикации: ");
-                    while (!ushort.TryParse(Console.ReadLine(), out dateOfPublication) || dateOfPublication > 2026)
+                    while (!ushort.TryParse(Console.ReadLine(), out dateOfPublication) || dateOfPublication > 2026 || dateOfPublication < 1900)
                     {
                         FormatErrorMessage();
                     }
@@ -127,11 +134,12 @@ namespace Pr_16
                         FormatErrorMessage();
                     }
                     Console.Write("\tКоличество проголосовавших на последних выборах: ");
-                    while (!uint.TryParse(Console.ReadLine(), out secondPopulation))
+                    while (!uint.TryParse(Console.ReadLine(), out secondPopulation) || secondPopulation < firstPopulation)
                     {
                         FormatErrorMessage();
+                        Console.WriteLine("Подсказка: статья была настолько ужасающей, что количество проголосовавших УМЕНЬШИЛОСЬ");
                     }
-                    Console.Write("\tВы проголосовали за эту партию? Введите да/нет. ");
+                    Console.Write("\tВы проголосовали за эту партию? Введите да/нет: ");
                     string voteInput = StringInput(Console.ReadLine());
                     voteInput = voteInput.ToLower();
                     while ((voteInput != "да") && (voteInput != "нет"))
