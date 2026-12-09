@@ -1,0 +1,7 @@
+D:\Users\1213-4\Documents\2-ИСП\Абдурахманова\ОАиП\Pr_16\bin\Debug\Pr_16.exe.config
+D:\Users\1213-4\Documents\2-ИСП\Абдурахманова\ОАиП\Pr_16\bin\Debug\Pr_16.exe
+D:\Users\1213-4\Documents\2-ИСП\Абдурахманова\ОАиП\Pr_16\bin\Debug\Pr_16.pdb
+D:\Users\1213-4\Documents\2-ИСП\Абдурахманова\ОАиП\Pr_16\obj\Debug\Pr_16.csproj.AssemblyReference.cache
+D:\Users\1213-4\Documents\2-ИСП\Абдурахманова\ОАиП\Pr_16\obj\Debug\Pr_16.csproj.CoreCompileInputs.cache
+D:\Users\1213-4\Documents\2-ИСП\Абдурахманова\ОАиП\Pr_16\obj\Debug\Pr_16.exe
+D:\Users\1213-4\Documents\2-ИСП\Абдурахманова\ОАиП\Pr_16\obj\Debug\Pr_16.pdb
